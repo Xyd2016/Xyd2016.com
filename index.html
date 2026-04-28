@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>爆炸效果页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+            color: #fff;
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 24px;
+        }
+        .name {
+            color: #0088ff;
+            cursor: pointer;
+            user-select: none;
+            font-weight: bold;
+            padding: 10px;
+            transition: 0.2s;
+        }
+        .name:hover {
+            color: #33aaff;
+        }
+        p {
+            margin: 10px 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: explode 0.9s ease forwards;
+        }
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--x), var(--y)) scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <p>许友栋 编辑人</p>
+    <p>朋友 <span class="name" id="clickName">张梓豪</span></p>
+
+    <script>
+        let count = 0;
+        const clickName = document.getElementById('clickName');
+
+        clickName.addEventListener('click', () => {
+            count++;
+            if (count >= 5) {
+                boom();
+                count = 0;
+            }
+        });
+
+        function boom() {
+            const rect = clickName.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            const colors = [
+                "#ff3c50", "#ff9900", "#ffff00", "#33ff00",
+                "#00ffcc", "#0099ff", "#9900ff", "#ff00cc"
+            ];
+
+            for (let i = 0; i < 60; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 50 + Math.random() * 200;
+                const px = Math.cos(angle) * dist;
+                const py = Math.sin(angle) * dist;
+
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.setProperty('--x', px + 'px');
+                p.style.setProperty('--y', py + 'px');
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 900);
+            }
+        }
+    </script>
+</body>
+</html>
